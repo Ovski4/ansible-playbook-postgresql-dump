@@ -1,0 +1,17 @@
+version: '3.7'
+
+services:
+
+  postgresql-dump:
+    image: ovski/ansible:2.20.0
+    volumes:
+      - /path/to/folder:/var/folder
+      - ./:/var/www/ansible/playbooks/postgresql-dump
+    command: >
+      ansible-playbook /var/www/ansible/playbooks/postgresql-dump/main.yml
+        -e "dumps_target_folder=/var/folder/dumps"
+        -e "prune=yes"
+        -e "db_user=mydbuser"
+        -e "db_password=mypass"
+        -e "db_host=dbalias.domain.net"
+        -e "db_name=mydbname"
