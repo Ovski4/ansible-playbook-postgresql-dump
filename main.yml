@@ -5,6 +5,36 @@
     delete_old_files: "{{ prune | default('no') }}"
 
   tasks:
+    - name: The dependencies are present
+      ansible.builtin.apt:
+        name: "{{ packages }}"
+        update_cache: yes
+      vars:
+        packages:
+          - curl
+          - ca-certificates
+          - gnupg
+
+    - name: Add PostgreSQL GPG key
+      ansible.builtin.get_url:
+        url: https://www.postgresql.org/media/keys/ACCC4CF8.asc
+        dest: /etc/apt/keyrings/postgresql.asc
+        mode: '0644'
+
+    - name: Add PostgreSQL repo
+      ansible.builtin.apt_repository:
+        filename: pgdg
+        repo: >
+          deb [arch={{ ansible_architecture }}
+          signed-by=/etc/apt/keyrings/postgresql.asc]
+          http://apt.postgresql.org/pub/repos/apt {{ ansible_facts.distribution_release }}-pgdg
+          main
+
+    - name: The PostgreSQL client package is present
+      ansible.builtin.apt:
+        name: postgresql-client
+        update_cache: yes
+
     - name: The mysql_dump target folder is present
       ansible.builtin.file:
         path: "{{ dumps_target_folder }}"

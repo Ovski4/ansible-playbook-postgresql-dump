@@ -23,5 +23,5 @@ ansible-playbook /var/www/ansible/playbooks/postgresql-dump/main.yml \
 Update the `docker-compose.yml` file according to your needs.
 
 ```
-docker-compose run postgresql-dump
+docker compose run postgresql-dump
 ```
