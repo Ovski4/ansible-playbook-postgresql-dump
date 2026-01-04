@@ -35,7 +35,7 @@
         name: postgresql-client
         update_cache: yes
 
-    - name: The mysql_dump target folder is present
+    - name: The dumps target folder is present
       ansible.builtin.file:
         path: "{{ dumps_target_folder }}"
         state: directory
